@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Hvem gør hvad?</title>
+<link rel="icon" href="ikon.png">
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-height:100vh;background:#FFCB2E;color:#201A38;font:18px/1.45 system-ui,Roboto,sans-serif;display:grid;place-items:center;padding:28px 20px}main{width:100%;max-width:440px}img{width:88px;height:88px;border-radius:20px;border:3px solid #201A38}h1{font-size:44px;line-height:1.05;margin:20px 0 12px;font-weight:900}a.b{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:14px;padding:16px 20px;margin-top:12px;background:#201A38;color:#fff}a.s{background:#FFF8E3;color:#201A38}footer{margin-top:28px;font-size:15px}footer a{color:inherit}a:focus-visible{outline:3px solid #1F6FD1;outline-offset:3px}</style></head>
+<body><main><img src="ikon.png" alt=""><h1 id="h">Hvem gør hvad?</h1><p id="p"></p>
+<a class="b" id="open" hidden></a><a class="b s" id="play" href="https://play.google.com/store/apps/details?id=com.hvemgoerhvad.app"></a><a class="b s" id="web" href="app/"></a>
+<footer><a id="priv" href="privatlivspolitik.html"></a></footer></main>
+<script>{
+// [navn, om appen, invitation, åbn i appen, hent, brug i browseren, privatliv]
+const T={
+da:['Hvem gør hvad?','Fordel ugens huslige pligter retfærdigt i familien.','Du er inviteret til en familie. Har du ikke appen endnu, så hent den først, og åbn derefter linket igen.','Åbn i appen','Hent på Google Play','Brug den i browseren','Privatlivspolitik'],
+nb:['Hvem gjør hva?','Fordel ukens husarbeid rettferdig i familien.','Du er invitert til en familie. Har du ikke appen ennå, last den ned først og åpne lenken på nytt.','Åpne i appen','Last ned på Google Play','Bruk den i nettleseren','Personvern (dansk)'],
+sv:['Vem gör vad?','Fördela veckans hushållssysslor rättvist i familjen.','Du är inbjuden till en familj. Har du inte appen än, hämta den först och öppna sedan länken igen.','Öppna i appen','Hämta på Google Play','Använd den i webbläsaren','Integritetspolicy (danska)'],
+en:['Who Does What?','Share out the week’s household chores fairly in the family.','You are invited to a family. If you don’t have the app yet, get it first and then open this link again.','Open in the app','Get it on Google Play','Use it in the browser','Privacy policy (Danish)'],
+de:['Wer macht was?','Verteilt die Hausarbeit der Woche fair in der Familie.','Du bist in eine Familie eingeladen. Wenn du die App noch nicht hast, lade sie zuerst und öffne dann den Link erneut.','In der App öffnen','Bei Google Play laden','Im Browser nutzen','Datenschutz (Dänisch)'],
+nl:['Wie doet wat?','Verdeel het huishouden van de week eerlijk in het gezin.','Je bent uitgenodigd voor een gezin. Heb je de app nog niet, download hem dan eerst en open daarna de link opnieuw.','Openen in de app','Download via Google Play','Gebruik in de browser','Privacybeleid (Deens)'],
+fr:['Qui fait quoi ?','Répartissez équitablement les tâches de la semaine en famille.','Vous êtes invité dans une famille. Si vous n’avez pas encore l’application, installez-la d’abord, puis rouvrez ce lien.','Ouvrir dans l’application','Télécharger sur Google Play','Utiliser dans le navigateur','Confidentialité (en danois)'],
+es:['¿Quién hace qué?','Repartid las tareas de la semana de forma justa en familia.','Te han invitado a una familia. Si aún no tienes la aplicación, descárgala primero y vuelve a abrir este enlace.','Abrir en la aplicación','Descargar en Google Play','Usar en el navegador','Privacidad (en danés)']};
+let l=(navigator.language||'en').toLowerCase().split('-')[0];if(l==='no'||l==='nn')l='nb';if(!T[l])l='en';
+const t=T[l],$=i=>document.getElementById(i);
+// Koden står efter #, så den bliver på telefonen og sendes aldrig til webstedet
+const code=(location.hash.match(/^#([ac][A-Za-z0-9_-]{22})$/)||[])[1],android=/Android/i.test(navigator.userAgent);
+document.documentElement.lang=l;document.title=t[0];$('h').textContent=t[0];$('p').textContent=code?t[2]:t[1];
+$('open').textContent=t[3];$('play').textContent=t[4];$('web').textContent=t[5];$('priv').textContent=t[6];
+if(code){$('web').href='app/#'+code;if(android){$('open').hidden=false;$('open').href='intent://join/'+code+'#Intent;scheme=hvemgoerhvad;package=com.hvemgoerhvad.app;end'}}
+if(!android){$('play').hidden=true;$('web').className='b';if(code)$('p').textContent=t[1]}
+}</script></body></html>
